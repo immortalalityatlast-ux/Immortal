@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>IMMORTAL SNIPER</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #08060f;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+    padding: 25px;
+    text-align: center;
+}
+
+.logo {
+    color: #d6a8ff;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #a18bb8;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 65px;
+}
+
+.generator {
+    width: 100%;
+    height: 190px;
+    border-radius: 25px;
+    border: 2px solid #c69aff;
+    background: linear-gradient(145deg, #281044, #10091d);
+    color: #ffffff;
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    box-shadow: 0 0 30px #812aff55;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.generator:active {
+    transform: scale(0.96);
+    box-shadow: 0 0 45px #a34dff;
+}
+
+.generator:disabled {
+    opacity: 0.6;
+}
+
+.result {
+    margin-top: 35px;
+    padding: 30px 15px;
+    border: 1px solid #50316d;
+    border-radius: 20px;
+    background: #100b19;
+}
+
+.result-label {
+    color: #a18bb8;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.signal {
+    font-size: 45px;
+    font-weight: 900;
+    margin: 18px 0;
+    color: #d6a8ff;
+}
+
+.signal.call {
+    color: #32e69a;
+}
+
+.signal.put {
+    color: #ff547b;
+}
+
+.signal.wait {
+    color: #ffc857;
+}
+
+.note {
+    color: #81758e;
+    font-size: 11px;
+    margin-top: 25px;
+    line-height: 1.6;
+}
+
+.footer {
+    margin-top: 45px;
+    color: #604b75;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">IMMORTAL</div>
+    <div class="subtitle">SNIPER TRADING SYSTEM</div>
+
+    <button class="generator" id="generate">
+        GENERATE
+    </button>
+
+    <div class="result">
+        <div class="result-label">SIGNAL RESULT</div>
+        <div class="signal" id="signal">READY</div>
+        <div id="description">Press GENERATE to begin</div>
+    </div>
+
+    <div class="note">
+        DEMONSTRATION MODE<br>
+        Simulated signals only. No live market analysis.
+    </div>
+
+    <div class="footer">
+        IMMORTAL SNIPER © 2026
+    </div>
+
+</div>
+
+<script>
+
+const tg = window.Telegram?.WebApp;
+
+if (tg) {
+    tg.ready();
+    tg.expand();
+}
+
+const button = document.getElementById("generate");
+const signal = document.getElementById("signal");
+const description = document.getElementById("description");
+
+button.addEventListener("click", function() {
+
+    button.disabled = true;
+    signal.className = "signal";
+    signal.textContent = "SCANNING";
+    description.textContent = "Preparing demonstration...";
+
+    setTimeout(function() {
+
+        const signals = ["CALL", "PUT", "WAIT"];
+
+        const result = signals[
+            Math.floor(Math.random() * signals.length)
+        ];
+
+        signal.textContent = result;
+        signal.className = "signal " + result.toLowerCase();
+
+        if (result === "CALL") {
+            description.textContent = "Simulated upward direction";
+        }
+
+        else if (result === "PUT") {
+            description.textContent = "Simulated downward direction";
+        }
+
+        else {
+            description.textContent = "Simulated no-trade condition";
+        }
+
+        button.disabled = false;
+
+        if (tg) {
+            tg.HapticFeedback.impactOccurred("medium");
+        }
+
+    }, 1200);
+
+});
+
+</script>
+
+</body>
+</html>
